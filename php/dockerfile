@@ -45,7 +45,7 @@ RUN apk add --no-cache \
         php86-pecl-imagick && \
     ln -s php86 /etc/php && \
     (which php || ln -s php86 /usr/bin/php) && \
-    ln -s php-fpm85 /usr/sbin/php-fpm && \
+    ln -s php-fpm86 /usr/sbin/php-fpm && \
     rm -f \
         /etc/php/php-fpm.d/www.conf \
         /etc/php/php-fpm.conf && \
