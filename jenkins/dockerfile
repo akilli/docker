@@ -11,12 +11,14 @@ RUN apk add --no-cache \
         docker-cli-buildx \
         docker-cli-compose \
         git \
-        openjdk21-jre \
+        openjdk25-jre \
         ttf-dejavu && \
     apk add --no-cache --virtual .build \
         binutils \
-        openjdk21-jdk && \
+        openjdk25-jdk \
+        openjdk25-jmods && \
     jlink \
+        --module-path /usr/lib/jvm/java-25-openjdk/jmods \
         --add-modules ALL-MODULE-PATH \
         --strip-debug \
         --no-man-pages \
