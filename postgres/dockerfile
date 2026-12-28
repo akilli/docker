@@ -5,8 +5,8 @@ ENV PGDATA=/data
 ENV PGPASS=app
 
 RUN apk add --no-cache \
-        postgresql18 \
-        postgresql18-contrib && \
+        postgresql19 \
+        postgresql19-contrib && \
     rm -rf /var/lib/postgresql && \
     mkdir -p \
         /init/postgres \
