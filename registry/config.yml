@@ -13,7 +13,6 @@ http:
   addr: :5000
   headers:
     X-Content-Type-Options: [nosniff]
-    Docker-Distribution-Api-Version: ["registry/2.0 always"]
 health:
   storagedriver:
     enabled: true

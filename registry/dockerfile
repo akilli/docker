@@ -1,10 +1,22 @@
-FROM akilli/base
+#
+# Build image
+#
+FROM akilli/base AS build
+
+RUN apk add --no-cache go && \
+    CGO_ENABLED=0 go install github.com/distribution/distribution/v3/cmd/registry@latest
+
+#
+# Final image
+#
+FROM akilli/base AS runtime
 LABEL maintainer="Ayhan Akilli"
 
-RUN apk add --no-cache docker-registry && \
-    rm -rf /var/lib/registry && \
-    app-user && \
-    app-chown
-COPY config.yml /etc/docker-registry/config.yml
+ENV OTEL_TRACES_EXPORTER=none
 
-CMD ["su-exec", "app", "docker-registry", "serve", "/etc/docker-registry/config.yml"]
+COPY --from=build /root/go/bin/registry /usr/local/bin/registry
+RUN app-user && \
+    app-chown
+COPY config.yml /etc/distribution/config.yml
+
+CMD ["su-exec", "app", "registry", "serve", "/etc/distribution/config.yml"]
