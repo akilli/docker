@@ -6,7 +6,7 @@ FROM traefik AS build
 #
 # Final image
 #
-FROM akilli/base
+FROM akilli/base AS runtime
 LABEL maintainer="Ayhan Akilli"
 
 COPY traefik-entry /usr/local/bin/traefik-entry

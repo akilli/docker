@@ -9,7 +9,7 @@ RUN apk add --no-cache go && \
 #
 # Final image
 #
-FROM akilli/base
+FROM akilli/base AS runtime
 LABEL maintainer="Ayhan Akilli"
 
 ENV GOGS_CUSTOM=/data
