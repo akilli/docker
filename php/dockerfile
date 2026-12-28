@@ -5,46 +5,46 @@ ENV DEV=0
 
 RUN apk add --no-cache \
         icu-data-full \
-        php85 \
-        php85-bcmath \
-        php85-bz2 \
-        php85-ctype \
-        php85-curl \
-        php85-dom \
-        php85-exif \
-        php85-fileinfo \
-        php85-fpm \
-        php85-ftp \
-        php85-gd \
-        php85-iconv \
-        php85-intl \
-        php85-ldap \
-        php85-mbstring \
-        php85-mysqli \
-        php85-mysqlnd \
-        php85-openssl \
-        php85-pdo \
-        php85-pdo_mysql \
-        php85-pdo_pgsql \
-        php85-pdo_sqlite \
-        php85-pgsql \
-        php85-phar \
-        php85-posix \
-        php85-session \
-        php85-simplexml \
-        php85-soap \
-        php85-sockets \
-        php85-sodium \
-        php85-sqlite3 \
-        php85-tokenizer \
-        php85-xml \
-        php85-xmlreader \
-        php85-xmlwriter \
-        php85-xsl \
-        php85-zip \
-        php85-pecl-imagick && \
-    ln -s php85 /etc/php && \
-    (which php || ln -s php85 /usr/bin/php) && \
+        php86 \
+        php86-bcmath \
+        php86-bz2 \
+        php86-ctype \
+        php86-curl \
+        php86-dom \
+        php86-exif \
+        php86-fileinfo \
+        php86-fpm \
+        php86-ftp \
+        php86-gd \
+        php86-iconv \
+        php86-intl \
+        php86-ldap \
+        php86-mbstring \
+        php86-mysqli \
+        php86-mysqlnd \
+        php86-openssl \
+        php86-pdo \
+        php86-pdo_mysql \
+        php86-pdo_pgsql \
+        php86-pdo_sqlite \
+        php86-pgsql \
+        php86-phar \
+        php86-posix \
+        php86-session \
+        php86-simplexml \
+        php86-soap \
+        php86-sockets \
+        php86-sodium \
+        php86-sqlite3 \
+        php86-tokenizer \
+        php86-xml \
+        php86-xmlreader \
+        php86-xmlwriter \
+        php86-xsl \
+        php86-zip \
+        php86-pecl-imagick && \
+    ln -s php86 /etc/php && \
+    (which php || ln -s php86 /usr/bin/php) && \
     ln -s php-fpm85 /usr/sbin/php-fpm && \
     rm -f \
         /etc/php/php-fpm.d/www.conf \
