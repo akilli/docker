@@ -15,8 +15,6 @@ LABEL maintainer="Ayhan Akilli"
 ENV OTEL_TRACES_EXPORTER=none
 
 COPY --from=build /root/go/bin/registry /usr/local/bin/registry
-RUN app-user && \
-    app-chown
 COPY config.yml /etc/distribution/config.yml
 
 CMD ["su-exec", "app", "registry", "serve", "/etc/distribution/config.yml"]
